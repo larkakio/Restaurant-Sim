@@ -1,6 +1,8 @@
 # Restaurant Sim — Neon Line Diner
 
-Mobile-first swipe kitchen game on Next.js plus a daily Base mainnet **check-in** contract. Deploy the **web** folder to Vercel with root directory `web`.
+Mobile-first swipe kitchen game on Next.js plus a daily Base mainnet **check-in** contract.
+
+**Production:** [https://restaurant-sim-ruby.vercel.app](https://restaurant-sim-ruby.vercel.app) · deploy the **web** folder to Vercel with root directory `web`.
 
 ## Layout
 
@@ -28,7 +30,7 @@ npm install
 npm run dev
 ```
 
-Fill `NEXT_PUBLIC_BASE_APP_ID` and `NEXT_PUBLIC_BUILDER_CODE` from [base.dev](https://www.base.dev/).
+Copy [`.env.example`](./.env.example) to [`web/.env.local`](./web/.env.local) and adjust. Production URL and Base app id are preset in [`.env.example`](./.env.example); add `NEXT_PUBLIC_BUILDER_CODE` from [base.dev](https://www.base.dev/) for ERC-8021 attribution.
 
 ## Scripts (web)
 

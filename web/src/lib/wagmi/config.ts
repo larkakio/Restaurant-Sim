@@ -3,6 +3,9 @@ import { base, mainnet } from 'wagmi/chains';
 import { baseAccount, injected, walletConnect } from 'wagmi/connectors';
 
 import { getDefaultDataSuffix } from '@/lib/builder/attribution';
+import { PRODUCTION_SITE_URL } from '@/lib/productionDefaults';
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || PRODUCTION_SITE_URL;
 
 const baseId = Number(process.env.NEXT_PUBLIC_CHAIN_ID ?? '8453') || base.id;
 
@@ -14,10 +17,7 @@ const wallets = [
   injected(),
   baseAccount({
     appName: 'Neon Line Diner',
-    appLogoUrl:
-      typeof process.env.NEXT_PUBLIC_SITE_URL === 'string'
-        ? `${process.env.NEXT_PUBLIC_SITE_URL}/app-icon.jpg`
-        : undefined,
+    appLogoUrl: `${siteUrl}/app-icon.jpg`,
   }),
 ];
 
@@ -30,8 +30,8 @@ if (wcPid && wcPid !== '') {
       metadata: {
         name: 'Neon Line Diner',
         description: 'Restaurant Sim — Neon Line Diner',
-        url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://example.com',
-        icons: [`${process.env.NEXT_PUBLIC_SITE_URL ?? ''}/app-icon.jpg`],
+        url: siteUrl,
+        icons: [`${siteUrl}/app-icon.jpg`],
       },
     }),
   );

@@ -3,6 +3,10 @@ import { DM_Sans, Orbitron } from 'next/font/google';
 import { headers } from 'next/headers';
 
 import { Web3Providers } from '@/components/Web3Providers';
+import {
+  PRODUCTION_BASE_APP_ID,
+  PRODUCTION_SITE_URL,
+} from '@/lib/productionDefaults';
 
 import './globals.css';
 
@@ -17,12 +21,14 @@ const dmSans = DM_Sans({
 });
 
 const baseAppId =
-  process.env.NEXT_PUBLIC_BASE_APP_ID?.trim() || 'neon-line-diner-configure-base-app-id';
+  process.env.NEXT_PUBLIC_BASE_APP_ID?.trim() || PRODUCTION_BASE_APP_ID;
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || PRODUCTION_SITE_URL;
 
 export const metadata: Metadata = {
   title: 'Neon Line Diner · Restaurant Sim',
   description: 'Swipe kitchen sim on Base — Restaurant Sim',
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+  metadataBase: new URL(siteUrl),
 };
 
 export default async function RootLayout({
