@@ -30,7 +30,7 @@ npm install
 npm run dev
 ```
 
-Copy [`.env.example`](./.env.example) to [`web/.env.local`](./web/.env.local) and adjust. Production URL and Base app id are preset in [`.env.example`](./.env.example); add `NEXT_PUBLIC_BUILDER_CODE` from [base.dev](https://www.base.dev/) for ERC-8021 attribution.
+Copy [`.env.example`](./.env.example) to [`web/.env.local`](./web/.env.local) and adjust if needed (builder code is preset in `.env.example`). Optionally set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` from [WalletConnect Cloud](https://cloud.walletconnect.com/).
 
 ## Scripts (web)
 
